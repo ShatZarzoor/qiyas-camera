@@ -1,0 +1,65 @@
+:root{font-family:Tahoma,Arial,sans-serif;color:#f2f6fa;background:#101317;color-scheme:dark;--panel:#181d24;--line:#333e48;--accent:#abf463;--muted:#bdc8d2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--line);background:#14181d}
+.wrap{width:min(1080px,calc(100% - 36px));margin-inline:auto}
+.brand{height:66px;display:flex;align-items:center;gap:10px;font-size:20px;font-weight:bold}
+.mark{display:grid;place-items:center;background:var(--accent);color:#182017;border-radius:10px;width:36px;height:36px;font-size:26px}
+main{padding-block:32px 48px}
+h1{margin:0;font-size:clamp(34px,6vw,56px);line-height:1.18}
+p{line-height:1.65;color:var(--muted)}
+.intro p{margin:12px 0 20px}
+.actions,.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+button,select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:9px;background:#232a33;color:inherit;min-height:44px;padding:8px 14px}
+button{cursor:pointer}
+button:hover:not(:disabled){filter:brightness(1.15)}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid #77dce6;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--accent);color:#182017;font-weight:bold;border-color:var(--accent)}
+.layout{margin-top:24px;display:grid;grid-template-columns:minmax(0,2fr) minmax(235px,1fr);gap:14px;align-items:start}
+.viewer,.panel{border:1px solid var(--line);background:var(--panel);border-radius:15px;min-width:0}
+.stage{background:#0e1115;border-radius:14px;overflow:hidden;display:grid;place-items:center}
+#placeholder{min-height:310px;width:100%;display:grid;place-content:center;justify-items:center;padding:14px;text-align:center;background-image:radial-gradient(#33404c 1px,transparent 1px);background-size:22px 22px}
+.focus-icon{width:52px;height:52px;border:2px dashed #7e939d;border-radius:10px}
+canvas,video{display:block;width:auto;height:auto;max-width:100%;max-height:66vh}
+canvas{cursor:crosshair;touch-action:manipulation}
+.toolbar{padding:10px;border-top:1px solid var(--line)}
+.panel{padding:18px}
+h2{font-size:18px;margin:0 0 7px}
+.panel p{margin:0}
+.orientation{display:grid;gap:6px;margin-top:16px}
+.orientation label{font-size:14px;color:var(--muted)}
+.results,.tip,.error{border-top:1px solid var(--line);margin-top:16px!important;padding-top:14px}
+ol{padding-inline-start:25px;margin:8px 0 0}
+li{padding:4px;font-weight:bold;color:var(--accent)}
+.error{color:#ffbdac}
+@media(max-width:700px){
+  .layout{display:flex;flex-direction:column}
+  .panel,.viewer{width:100%}
+  .panel{order:-1;padding:13px}
+  .orientation{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+  canvas,video{max-height:52vh}
+  main{padding-block:22px 34px}
+}
+a{color:#adf362}
+.tabs button[aria-pressed=true]{color:#182017;background:var(--accent);border-color:var(--accent);font-weight:bold}
+.stage{position:relative}
+.guide,.xr-guide{position:absolute;inset:12% 12%;border:2px dashed #b7f67e;pointer-events:none}
+#preview{max-height:66vh}
+#placeholder{width:100%}
+.stage:has(video:not([hidden])){width:fit-content;max-width:100%;margin:auto}
+.stage:has(video:not([hidden])) .guide{display:block!important}
+.status:not(:empty){margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.panel a{display:inline-block;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:start}
+td,th{text-align:start;padding:8px 3px;border-bottom:1px solid var(--line)}
+td:not(:first-child),th:not(:first-child){white-space:nowrap}
+td[dir=ltr]{text-align:right}
+#xr-overlay{display:none}
+#xr-overlay.active{display:flex;position:fixed;inset:0;z-index:4;align-items:flex-end;justify-content:center;padding:18px;background:transparent;pointer-events:none}
+#xr-overlay button{pointer-events:auto}
+#xr-close{position:absolute;top:18px;right:18px}
+.xr-controls{max-width:440px;padding:10px;text-align:center;background:#101317df;border-radius:12px}
+.xr-controls p{margin:0 0 8px;color:white}
+@media(max-width:700px){#placeholder{min-height:210px}#preview{max-height:52vh}}

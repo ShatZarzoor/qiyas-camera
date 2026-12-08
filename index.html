@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar-IQ" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="مقارنة ثلاث طرق لقياس واجهة صندوق بالكاميرا">
+<title>مقياس | قياس تلقائي بالكاميرا</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap brand"><span class="mark" aria-hidden="true">⌗</span> مقياس</div></header>
+<main class="wrap">
+  <h1>قِس الصندوق بالكاميرا</h1>
+  <p>وجّه الكاميرا بشكل مستقيم على واجهة صندوق، وخلي حوافه الأربع واضحة وداخل الإطار.</p>
+  <div id="methods" class="actions tabs" role="group" aria-label="طريقة القياس">
+    <button data-method="xr" aria-pressed="true">WebXR</button>
+    <button data-method="ai" aria-pressed="false">Depth Anything V2</button>
+    <button data-method="cv" aria-pressed="false">OpenCV.js</button>
+  </div>
+  <div class="layout">
+    <section class="viewer">
+      <div class="stage" id="stage">
+        <div id="placeholder"><span class="focus-icon" aria-hidden="true"></span><p>افتح الكاميرا حتى تبدأ</p></div>
+        <video id="video" autoplay muted playsinline hidden></video>
+        <canvas id="preview" aria-label="صورة الصندوق الملتقطة" hidden></canvas>
+        <div class="guide" aria-hidden="true" hidden></div>
+      </div>
+      <div class="toolbar actions">
+        <button class="primary" id="open">فتح الكاميرا</button>
+        <button id="capture" hidden>قِس الصندوق</button>
+        <button id="close" hidden>إيقاف الكاميرا</button>
+        <button id="native-button" hidden>التقاط بكاميرا الهاتف</button>
+        <input type="file" id="native" accept="image/*" capture="environment" hidden>
+      </div>
+      <div id="xr-overlay">
+        <button id="xr-close">إيقاف الكاميرا</button>
+        <div class="xr-guide" aria-hidden="true"></div>
+        <div class="xr-controls">
+          <p id="xr-status"></p>
+          <button class="primary" id="xr-capture" disabled>قِس الصندوق</button>
+        </div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 id="name">WebXR</h2>
+      <p id="description"></p>
+      <a id="source" target="_blank" rel="noopener noreferrer">المستودع</a>
+      <p class="status" id="status" role="status"></p>
+      <div class="results" id="results" hidden>
+        <h2>مقارنة القياسات التقريبية</h2>
+        <table>
+          <thead><tr><th>الطريقة</th><th>العرض</th><th>الارتفاع</th></tr></thead>
+          <tbody id="readings"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
